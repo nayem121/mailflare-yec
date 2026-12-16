@@ -1,6 +1,6 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "mailflare",
+	"name": "mailflare-yec",
 	"main": "./worker.ts",
 	"compatibility_date": "2026-05-20",
 	"keep_vars": true,
@@ -12,13 +12,13 @@
 		"binding": "ASSETS",
 		"not_found_handling": "none",
 	},
-	"images": {
+	"images_disabled": {
 		"binding": "IMAGES",
 	},
 	"services": [
 		{
 			"binding": "WORKER_SELF_REFERENCE",
-			"service": "mailflare",
+			"service": "mailflare-yec",
 		},
 	],
 	"durable_objects": {
@@ -75,21 +75,21 @@
 		"traces": { "enabled": false },
 	},
 	"upload_source_maps": true,
-	"send_email": [
+	"send_email_disabled": [
 		{
 			"name": "EMAIL",
 			"remote": true,
 		},
 	],
-	"ai": { "binding": "AI", "remote": true },
+	"ai_disabled": { "binding": "AI", "remote": true },
 	"d1_databases": [
 		{
 			"binding": "DB",
-			"database_name": "mailflare",
+			"database_name": "mailflare-yec",
 			"migrations_dir": "drizzle/migrations",
 		},
 	],
-	"r2_buckets": [
+	"r2_buckets_disabled": [
 		{
 			"binding": "BUCKET",
 			"bucket_name": "mailflare-raw",
