@@ -11,7 +11,7 @@ export function normalizeB2Endpoint(value: string): string {
 }
 
 export function b2RegionFromEndpoint(endpoint: string): string | null {
-	return ENDPOINT_PATTERN.exec(endpoint)?.[1] ?? null;
+	return ENDPOINT_PATTERN.exec(endpoint)?.[1] ?? (endpoint === "t3.storage.dev" ? "auto" : null);
 }
 
 /**
