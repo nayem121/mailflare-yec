@@ -1,6 +1,6 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "mailflare-yec",
+	"name": "mailflare",
 	"main": "./worker.ts",
 	"compatibility_date": "2026-05-20",
 	"keep_vars": true,
@@ -18,7 +18,7 @@
 	"services": [
 		{
 			"binding": "WORKER_SELF_REFERENCE",
-			"service": "mailflare-yec",
+			"service": "mailflare",
 		},
 	],
 	"durable_objects": {
@@ -85,7 +85,7 @@
 	"d1_databases": [
 		{
 			"binding": "DB",
-			"database_name": "mailflare-yec",
+			"database_name": "mailflare",
 			"migrations_dir": "drizzle/migrations",
 		},
 	],
